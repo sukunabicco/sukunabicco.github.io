@@ -10,7 +10,7 @@
   iPhone and iPad go straight to the App Store (the partner campaign link, as
   before); every other device goes to the browser version's Emergency tab,
   which has the numbers, the communication cards and the sign dictionary.
-  ?lang=en|ja|ko|zh-Hans|zh-Hant|vi|id (any case) presets the browser version's
+  ?lang=en|ja|ko|zh-Hans|zh-Hant|vi|id|ne|es (any case) presets the browser version's
   language when the visitor has not chosen one yet (the app reads the same
   localStorage key). ?card= and ?scene= are passed on to the cards. If the
   script is blocked or fails (some in-app browsers), the two links below appear
@@ -46,6 +46,7 @@
     <li>iPhone và iPad sẽ chuyển đến ứng dụng miễn phí trên App Store; mọi thiết bị khác sẽ mở thẻ và các số khẩn cấp trong trình duyệt.</li>
     <li>iPhone dan iPad: aplikasi gratis di App Store. Ponsel dan komputer lain: buka versi browser – kartu, nomor darurat, dan kamus tanda.</li>
     <li lang="ne">iPhone र iPad: App Store मा निःशुल्क एप। अन्य फोन र कम्प्युटर: ब्राउजर संस्करण खोल्नुहोस् – कार्ड, आपत्कालीन नम्बर र सूचना-पाटी शब्दकोश।</li>
+    <li lang="es">iPhone y iPad: la app gratuita en el App Store. Otros dispositivos: abra la versión para navegador – tarjetas, números de emergencia y diccionario de carteles.</li>
   </ul>
   <noscript><style>main{visibility:visible}</style></noscript>
 </main>
@@ -57,7 +58,7 @@
   try {
     var STORE = 'https://apps.apple.com/app/apple-store/id6799572857?pt=129284573&ct=partner&mt=8';
     var APP = '/jishin-sensei/app/';
-    var LANGS = { en: 'en', ja: 'ja', ko: 'ko', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant', vi: 'vi', id: 'id', ne: 'ne' };
+    var LANGS = { en: 'en', ja: 'ja', ko: 'ko', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant', vi: 'vi', id: 'id', ne: 'ne', es: 'es' };
     var q = new URLSearchParams(location.search);
     var lang = LANGS[String(q.get('lang') || '').toLowerCase()];
     if (lang) {
