@@ -60,7 +60,9 @@
     var APP = '/jishin-sensei/app/';
     var LANGS = { en: 'en', ja: 'ja', ko: 'ko', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant', vi: 'vi', id: 'id', ne: 'ne', es: 'es' };
     var q = new URLSearchParams(location.search);
-    var lang = LANGS[String(q.get('lang') || '').toLowerCase()];
+    // Own keys only: ?lang=constructor must not read as one of Object's built-ins.
+    var want = String(q.get('lang') || '').toLowerCase();
+    var lang = Object.prototype.hasOwnProperty.call(LANGS, want) ? LANGS[want] : null;
     if (lang) {
       try { if (!localStorage.getItem('jishin-sensei/language/v1')) localStorage.setItem('jishin-sensei/language/v1', lang); } catch (e) {}
     }
