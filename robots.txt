@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sukunabicco.github.io/jishin-sensei/sitemap.xml
